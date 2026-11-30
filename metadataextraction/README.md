@@ -260,6 +260,35 @@ jobs as libraries: `DocumentTextUrlBasedImporterJob` (JATS bytes) → `PmcMetada
 `PmcMetadataTransformerJob`. Both paths converge on `ExtractedDocumentMetadata` + `Fault`, so cache
 lookup, cache update and output writing stay shared.
 
+## Report counters are computed from job results, not accumulators
+
+The counters merged into `report.json` have to be exact, and Spark accumulators updated inside a
+`mapPartitions` transformation are not: every task **retry** re-applies its increments. That is not a
+theoretical concern here, because these counters mostly measure failures (dead links, timeouts,
+throttling) — exactly the situations that cause retries. None of these jobs uses accumulators for
+reporting any more.
+
+* **Extraction and JATS ingestion** (`MetadataExtractorJob`, `PmcMetadataIngesterJob`): the counters
+  are the *result* of one job. `records.mapPartitions(...countPerPartition).collect()` returns one
+  counter object per partition, summed on the driver; a failed task contributes nothing and only the
+  successful attempt counts. That pass is the one that materializes the `DISK_ONLY` persistence, so
+  it replaces the `count()` scans the earlier implementation needed rather than adding a pass.
+  `INVALID_PDF_HEADER` is carried as a flag on the record instead of a counter.
+* **Content retrieval** (`DocumentContentUrlBasedImporterJob`, `DocumentTextUrlBasedImporterJob`):
+  the outcome travels as data — one `RetrievedContent` / `RetrievedText` per input url, carrying a
+  `RetrievalOutcome` (`CORRECT`, `SIZE_INVALID`, `SIZE_EXCEEDED`, `UNAVAILABLE`) instead of the
+  record being dropped and a global incremented. Retrieval and extraction/ingestion are both narrow
+  `mapPartitions`, so they run in the same stage: the consumer counts the outcomes in the pass it
+  already performs and reports them through a trailer record per partition. The content bytes are
+  therefore never persisted and never downloaded twice.
+* **Content url dispatch** (`DocumentContentUrlDispatcherJob`, in `spark_content_url_chain`): the
+  per-port counters are the result of one `mapPartitions → collect` pass that returns one map of
+  counts per partition, merged on the driver — the same single pass the accumulator version needed,
+  but guaranteed to match the records actually written to each port.
+* The standalone `main()` of the content importer writes no report: it has a single action (the
+  save), so there is no way to derive the counters without downloading everything again. No DAG
+  invokes it — the cache chain job uses the retrieval in-process.
+
 ## Not covered by this migration
 
 The following Oozie workflows referenced by the metadata extraction hierarchy are **not** part of

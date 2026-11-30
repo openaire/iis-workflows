@@ -92,12 +92,12 @@ def _decision_existence_filter(params):
     params={
         # ---------------- artifacts / runtime ----------------
         "JAR_IMPORT": Param(
-            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-import/1.3.0-SNAPSHOT/iis-wf-import-1.3.0-uber.jar",
+            default="",
             type="string",
             description="iis-wf-import uber JAR (content url importer, dedup, dispatcher)",
         ),
         "JAR_TRANSFORMERS": Param(
-            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-transformers/1.3.0-SNAPSHOT/iis-wf-transformers-1.3.0-uber.jar",
+            default="",
             type="string",
             description="iis-wf-transformers uber JAR (id replacer, existence filter)",
         ),
