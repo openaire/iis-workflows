@@ -32,17 +32,17 @@ _SEQUENCEFILE_EXPORTER_DAG_ID = "spark_sequencefile_exporter"
     default_args=default_args,
     params={
         "JAR_METADATAEXTRACTION": Param(
-            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-metadataextraction/1.3.0-SNAPSHOT/iis-wf-metadataextraction-1.3.0-20261130.155925-27-uber.jar",
+            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-metadataextraction/1.3.1-SNAPSHOT/iis-wf-metadataextraction-1.3.1-20261211.163153-2-uber.jar",
             type="string",
             description="iis-wf-metadataextraction uber JAR containing JsonReferenceParserJob",
         ),
         "JAR_TRANSFORMERS": Param(
-            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-transformers/1.3.0-SNAPSHOT/iis-wf-transformers-1.3.0-20261126.152523-20-uber.jar",
+            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-transformers/1.3.1-SNAPSHOT/iis-wf-transformers-1.3.1-20261210.141530-1-uber.jar",
             type="string",
             description="iis-wf-transformers uber JAR containing the metadata and citation transformer jobs",
         ),
         "JAR_EXPORT": Param(
-            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-export-actionmanager/1.3.0-SNAPSHOT/iis-wf-export-actionmanager-1.3.0-20261027.162921-17-uber.jar",
+            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-export-actionmanager/1.3.1-SNAPSHOT/iis-wf-export-actionmanager-1.3.1-20261210.141437-1-uber.jar",
             type="string",
             description="iis-wf-export-actionmanager uber JAR passed to the sequence-file exporter DAG",
         ),
