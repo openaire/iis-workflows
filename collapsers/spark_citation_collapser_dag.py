@@ -24,16 +24,29 @@ default_args = {
     dag_display_name="Collapse citations and generate deduplication report",
     default_args=default_args,
     params={
-        "JAR_TRANSFORMERS": Param(type="string", minLength=1, description="Newly built iis-wf-transformers uber JAR"),
-        "SPARK_IMAGE": Param(default="docker-registry.openaire.eu/kubernetes_devel/spark:4.1.2", type="string"),
-        "HADOOP_USER_NAME": Param(type="string", minLength=1),
-        "input": Param(type="string", minLength=1, description="Input Citation Avro datastore"),
-        "output": Param(type="string", minLength=1, description="Output Citation Avro datastore; replaced on each run"),
-        "output_report_root_path": Param(type="string", minLength=1, description="Parent directory for reports"),
+        "JAR_TRANSFORMERS": Param(
+            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-transformers/1.3.0-SNAPSHOT/iis-wf-transformers-1.3.0-20261215.165608-21-uber.jar", 
+            type="string", minLength=1, description="Newly built iis-wf-transformers uber JAR"),
+        "SPARK_IMAGE": Param(
+            default="docker-registry.openaire.eu/kubernetes_devel/spark:4.1.2", 
+            type="string"),
+        "HADOOP_USER_NAME": Param(
+            default="marek.horst", 
+            type="string", minLength=1),
+        "input": Param(
+            default="/user/dnet.production/iis/working_dirs/primary/citations_union/output", 
+            type="string", minLength=1, description="Input Citation Avro datastore"),
+        "output": Param(
+            default="/tmp/marek.horst/citation_collapser/output", 
+            type="string", minLength=1, description="Output Citation Avro datastore; replaced on each run"),
+        "output_report_root_path": Param(
+            default="/tmp/marek.horst/citation_collapser/report", 
+            type="string", minLength=1, description="Parent directory for reports"),
         "output_report_relative_path": Param(default="citation", type="string", minLength=1),
         "sparkDriverMemory": Param(default="2g", type="string"),
         "sparkExecutorMemory": Param(default="2g", type="string"),
         "sparkExecutorOverhead": Param(default="512", type="string"),
+        "sparkExecutorCores": Param(default=2, type="integer", description="CPU cores per Spark executor"),
     },
     tags=["openaire", "iis", "transformers", "collapsers"],
     schedule=None,
@@ -53,6 +66,7 @@ def spark_citation_collapser():
         ],
         spark_extra_conf={
             "spark.driver.memory": "{{ params.get('sparkDriverMemory') }}",
+            "spark.executor.cores": "{{ params.get('sparkExecutorCores') }}",
             "spark.executor.memory": "{{ params.get('sparkExecutorMemory') }}",
             "spark.executor.memoryOverhead": "{{ params.get('sparkExecutorOverhead') }}",
             "spark.driverEnv.HADOOP_USER_NAME": "{{ params.get('HADOOP_USER_NAME') }}",
