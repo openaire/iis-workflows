@@ -56,6 +56,7 @@ default_args = {
         "sparkDriverMemory": Param(default="7g", type="string"),
         "sparkExecutorMemory": Param(default="7g", type="string"),
         "sparkExecutorOverhead": Param(default="1024", type="string"),
+        "sparkExecutorCores": Param(default=2, type="integer", description="CPU cores per Spark executor"),
     },
     tags=["openaire", "iis", "transformers", "collapsers"],
     schedule=None,
@@ -77,6 +78,7 @@ def spark_basic_collapser():
         ],
         spark_extra_conf={
             "spark.driver.memory": "{{ params.get('sparkDriverMemory') }}",
+            "spark.executor.cores": "{{ params.get('sparkExecutorCores') }}",
             "spark.executor.memory": "{{ params.get('sparkExecutorMemory') }}",
             "spark.executor.memoryOverhead": "{{ params.get('sparkExecutorOverhead') }}",
             "spark.driverEnv.HADOOP_USER_NAME": "{{ params.get('HADOOP_USER_NAME') }}",
