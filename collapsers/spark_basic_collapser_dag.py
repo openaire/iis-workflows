@@ -24,22 +24,38 @@ default_args = {
     dag_display_name="Collapse Avro records by a blocking field",
     default_args=default_args,
     params={
-        "JAR_TRANSFORMERS": Param(type="string", minLength=1, description="Newly built iis-wf-transformers uber JAR"),
-        "SPARK_IMAGE": Param(default="docker-registry.openaire.eu/kubernetes_devel/spark:4.1.2", type="string"),
-        "HADOOP_USER_NAME": Param(type="string", minLength=1),
-        "input": Param(type="string", minLength=1, description="Input Avro datastore"),
-        "output": Param(type="string", minLength=1, description="Output Avro datastore; replaced on each run"),
-        "schema": Param(type="string", minLength=1, description="Fully qualified Avro specific-record class"),
-        "blocking_field": Param(type="string", minLength=1, description="String field path, e.g. id or data.id"),
-        "significant_fields": Param(default="$ALL$", type="string", description="Comma-separated fields, or $ALL$"),
+        "JAR_TRANSFORMERS": Param(
+            default="https://maven.ceon.pl/artifactory/iis-snapshots/eu/dnetlib/iis/iis-wf-transformers/1.3.0-SNAPSHOT/iis-wf-transformers-1.3.0-20261215.165608-21-uber.jar", 
+            type="string", minLength=1, description="Newly built iis-wf-transformers uber JAR"),
+        "SPARK_IMAGE": Param(
+            default="docker-registry.openaire.eu/kubernetes_devel/spark:4.1.2", 
+            type="string"),
+        "HADOOP_USER_NAME": Param(
+            default="marek.horst", 
+            type="string", minLength=1),
+        "input": Param(
+            default="/user/dnet.production/iis/working_dirs/primary/primary_import/extracted_document_metadata", 
+            type="string", minLength=1, description="Input Citation Avro datastore"),
+        "output": Param(
+            default="/tmp/marek.horst/basic_collapser/output", 
+            type="string", minLength=1, description="Output Citation Avro datastore; replaced on each run"),
+        "schema": Param(
+            default="eu.dnetlib.iis.metadataextraction.schemas.ExtractedDocumentMetadata", 
+            type="string", minLength=1, description="Fully qualified Avro specific-record class"),
+        "blocking_field": Param(
+            default="id", 
+            type="string", minLength=1, description="String field path, e.g. id or data.id"),
+        "significant_fields": Param(
+            default="references,publicationTypeName,abstract,externalIdentifiers,title,journal,pages,year", 
+            type="string", description="Comma-separated fields, or $ALL$"),
         "record_collapser": Param(
             default="eu.dnetlib.iis.wf.transformers.collapsers.BestFilledCollapser",
             type="string",
             description="Spark RecordCollapser implementation on the JAR classpath",
         ),
-        "sparkDriverMemory": Param(default="2g", type="string"),
-        "sparkExecutorMemory": Param(default="2g", type="string"),
-        "sparkExecutorOverhead": Param(default="512", type="string"),
+        "sparkDriverMemory": Param(default="7g", type="string"),
+        "sparkExecutorMemory": Param(default="7g", type="string"),
+        "sparkExecutorOverhead": Param(default="1024", type="string"),
     },
     tags=["openaire", "iis", "transformers", "collapsers"],
     schedule=None,
