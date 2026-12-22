@@ -1,6 +1,18 @@
 # iis-workflows
 Apache Airflow workflows utilized by the IIS
 
+## Crossref
+
+`crossref_fuzzy_citations_export` exports Crossref citations matched by fuzzy
+citation matching as OAF AtomicAction sequence files. It extracts citations
+from merged reference metadata, unions them with the fuzzy citation matching
+output, collapses and groups the citations, and finally triggers the
+`spark_sequencefile_exporter` DAG with `input_citations` set and
+`trust_level_threshold_document_referencedDocuments` left undefined so that all
+citations are exported. Both external inputs (`inputMergedMetadataPath` and
+`inputFuzzyCitationsPath`) and `workingDir` are DAG parameters; all intermediate
+datastores, reports, and exported actions are written under `workingDir`.
+
 ## Collapsers
 
 `spark_basic_collapser` and `spark_citation_collapser` replace the corresponding
