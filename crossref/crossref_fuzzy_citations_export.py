@@ -61,7 +61,7 @@ _SCHEMA_CITATION = "eu.dnetlib.iis.common.citations.schemas.Citation"
                         "containing bibliographic references",
         ),
         "inputFuzzyCitationsPath": Param(
-            default="hdfs://nameservice1/tmp/marek.horst/citationmatching/workingDir/matched_citations",
+            default="hdfs://nameservice1/user/marek.horst/wf/citationmatching/fuzzy/working_dir/out",
             type="string",
             description="Input Avro datastore with fuzzy citation matching output "
                         "(eu.dnetlib.iis.common.citations.schemas.Citation records). "
