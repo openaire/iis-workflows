@@ -1,6 +1,17 @@
 # iis-workflows
 Apache Airflow workflows utilized by the IIS
 
+## Ingest
+
+`spark_ingest_html_plaintext` and `spark_ingest_webcrawl_fundings` convert
+`DocumentText` Avro datastores as their Oozie counterparts did. Build the
+`iis-wf-ingest` uber JAR with
+`mvn package -pl iis-wf/iis-wf-ingest -am -Pshade-uber-jar -DskipTests` and supply its
+deployed URL as `JAR_INGEST` when triggering either DAG. Both DAGs require
+`input` and `output` paths; the output is replaced on each run, so the input
+and output directories must not overlap. Malformed webcrawl XML is logged and
+skipped, as are records without nonblank funding text.
+
 ## Crossref
 
 `crossref_fuzzy_citations_export` exports Crossref citations matched by fuzzy
